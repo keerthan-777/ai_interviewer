@@ -28,7 +28,7 @@ def make_questions(role, resume_text):
     }
     for attempt in range(2):
         try:
-            client = Groq(api_key=get_key("GROQ_API_KEY"))
+            client = Groq(api_key=get_key("GROQ_API_KEY"), timeout=30.0)
             response = client.chat.completions.create(
                 model="openai/gpt-oss-120b",
                 messages=[
@@ -123,7 +123,7 @@ def score_interview(role, resume_text, questions, conversation_text):
     }
     for attempt in range(2):
         try:
-            client = Groq(api_key=get_key("GROQ_API_KEY"))
+            client = Groq(api_key=get_key("GROQ_API_KEY"), timeout=30.0)
             response = client.chat.completions.create(
                 model="openai/gpt-oss-120b",
                 messages=[

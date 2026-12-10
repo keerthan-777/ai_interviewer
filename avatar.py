@@ -44,12 +44,7 @@ def create_interviewer(name, role, questions):
     name = clean_one_line(name, 40)
     role = clean_one_line(role, 60)
     generated = [clean_one_line(question, 400) for question in questions[:3]]
-    # Interview shape for the demo: a plain welcome, the candidate replies, then two questions.
-    clean_questions = [
-        "Okay, let's start with your basic introduction. Tell me about what you pursued in your bachelor's.",
-        "I have seen your resume, and it looks very impressive. I can see three projects in it. "
-        "Can you explain any one of these projects?",
-    ]
+    clean_questions = generated[:2]
     greeting = f"Hi {name}, welcome to the interview."
     system_prompt = (
         "You are Rahul, a friendly, professional job interviewer. "

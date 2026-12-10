@@ -248,7 +248,7 @@ def render_login():
         with st.form("login_form"):
             email = st.text_input("Email address")
             password = st.text_input(
-                "Password", type="password"
+                "Password", type="password", max_chars=128
             )
             submitted = st.form_submit_button(
                 "Log in", type="primary", use_container_width=True
@@ -284,10 +284,10 @@ def render_signup():
             name = st.text_input("Full name")
             email = st.text_input("Email address")
             password = st.text_input(
-                "Password (8+ characters)", type="password"
+                "Password (8+ characters)", type="password", max_chars=128
             )
             confirmation = st.text_input(
-                "Confirm password", type="password"
+                "Confirm password", type="password", max_chars=128
             )
             submitted = st.form_submit_button(
                 "Create account", type="primary", use_container_width=True

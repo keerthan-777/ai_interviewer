@@ -93,7 +93,7 @@ Below that: a button `Continue`. It is disabled until a file has been chosen.
 **Shown:**
 
 - Heading: `Your interview, {name}`
-- Instruction text: `Allow your microphone when your browser asks. The interviewer will greet you and ask 3 short questions, one at a time. Speak your answer, then wait for the next question. The interview lasts about 90 seconds and ends by itself after at most 2 minutes.`
+- Instruction text: `Allow your microphone when your browser asks. The interviewer will greet you and ask 2 personalized questions, one at a time. Speak your answer, then wait for the next question. The interview lasts about two minutes and ends by itself after at most 3 minutes.`
 - The avatar interviewer's page embedded in the app (Appendix A.5), about 600 pixels tall and the full width of the page.
 - A link button under it: `Video not showing? Open it in a new tab` (opens `https://bey.chat/{agent_id}` in a new browser tab; the interview works the same way there).
 - A big button: `I finished the interview`.
@@ -135,7 +135,8 @@ This screen shows only loading messages and then jumps to the scorecard.
    - `What was missing:` followed by a bullet list. If the list is empty, show `Nothing important was missing.`
 4. Heading `Skills missing from your resume`, then a bullet list of 3 to 5 skills.
 5. Heading `One project to add to your resume`, then the project idea in a highlighted box.
-6. A button `Start a new interview` that clears everything in `st.session_state` and goes back to Screen 1.
+6. A `Download scorecard` button that saves the results as a plain-text file.
+7. A button `Start a new interview` that clears everything in `st.session_state` and goes back to Screen 1.
 
 ### Always available
 
@@ -195,7 +196,7 @@ All screens use `st.set_page_config(page_title="AI Interviewer", layout="centere
 
 | Part | Detail |
 |---|---|
-| Layout | Heading, two `st.metric` boxes in two columns, expandable question sections (`st.expander`), skills list, project box, restart button. |
+| Layout | Heading, two `st.metric` boxes in two columns, a plain-text download button, expandable question sections (`st.expander`), skills list, project box, restart button. |
 | Elements | As listed in Screen 7. |
 | Loading messages | None. |
 | Error messages | None. The scorecard only shows data that is already saved in the session. |
@@ -208,7 +209,7 @@ All screens use `st.set_page_config(page_title="AI Interviewer", layout="centere
 
 **Step 2: Making the 3 questions.** The app sends the AI (Groq) the role the user typed and the resume text, together with clear rules: write exactly 3 questions, each one sentence and under 20 words; question 1 is about the role itself; questions 2 and 3 are about specific projects or experience written on this person's resume; use only the role and the resume, nothing else. The AI sends back the 3 questions in a fixed shape the app can read. If the answer is not exactly 3 non-empty questions, the app asks once more. If it still fails, error E7 is shown.
 
-**Step 3: Giving the questions to the video interviewer.** The app asks Beyond Presence to create a new interviewer ("agent"). It sends: a name, which look to use (the ready-made avatar "Awais", whose ID is fixed in `avatar.py`), a greeting (`Welcome to the {role} interview, {name}.`), a time limit of 2 minutes, and a set of written instructions that contains the 3 questions and the behaviour rules from section 9. Beyond Presence replies with an ID for the new interviewer. A new interviewer is created each time, so the questions are always for this person.
+**Step 3: Giving the questions to the video interviewer.** The app asks Beyond Presence to create a new interviewer ("agent"). It sends the first two personalized questions, a name, which look to use (the ready-made avatar whose ID is fixed in `avatar.py`), a greeting, a time limit of 3 minutes, and written behaviour rules. Beyond Presence replies with an ID for the new interviewer. A new interviewer is created each time, so the questions are tailored to this person's resume and role.
 
 **Step 4: The live interview.** The app shows the interviewer's web page inside our page, using a frame. The browser asks the user for microphone permission. The avatar greets the user by name and asks the questions out loud, one at a time. The user speaks; the avatar waits, then moves on. Beyond Presence records the spoken words as text on its side.
 

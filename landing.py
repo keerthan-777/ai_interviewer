@@ -342,7 +342,7 @@ LANDING_HTML = r"""
           </article>
           <article class="step reveal">
             <div class="step-num"><strong>02</strong></div>
-            <div class="step-copy"><small>TAKE YOUR AI INTERVIEW</small><h3>Meet Your AI Interviewer</h3><p>Take a focused 5-minute mock interview through video or text. Answer role-relevant questions designed around your experience and career goals.</p></div>
+            <div class="step-copy"><small>TAKE YOUR AI INTERVIEW</small><h3>Meet Your AI Interviewer</h3><p>Practice with two personalized video questions or answer all three in text mode, then get feedback based on your resume and target role.</p></div>
             <div class="step-visual"><div class="compact-interview"><div class="compact-head"><span>AI Interview Session</span><span>03:18</span></div><div class="compact-body"><div class="compact-avatar"></div><div class="compact-question"><b>Question 2 of 3</b>Describe a challenging project and explain your individual contribution.</div></div></div></div>
           </article>
           <article class="step reveal">

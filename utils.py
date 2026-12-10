@@ -27,6 +27,8 @@ def get_key(name):
 
 def read_resume(uploaded_file):
     # Read a PDF safely and return a useful amount of resume text.
+    if getattr(uploaded_file, "size", 0) > 5 * 1024 * 1024:
+        raise Exception("That PDF is larger than 5 MB. Please upload a smaller resume.")
     name = getattr(uploaded_file, "name", "")
     if not name.lower().endswith(".pdf"):
         raise Exception("That file is not a PDF. Please upload your resume as a .pdf file.")
