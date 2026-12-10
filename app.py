@@ -598,6 +598,35 @@ def show_scoring_screen():
     st.rerun()
 
 
+def build_scorecard_report(name, role, result):
+    # Create a plain-text copy users can keep or share.
+    lines = [
+        "AI Interviewer Scorecard",
+        f"Candidate: {name}",
+        f"Role: {role}",
+        f"Interview score: {result['interview_score']} / 100",
+        f"Resume fit: {result['resume_fit_percent']}%",
+        "",
+        "Question-by-question feedback",
+    ]
+    for index, answer in enumerate(result["answers"], start=1):
+        lines.extend(
+            [
+                "",
+                f"Q{index}: {answer['question']} ({answer['score']}/10)",
+                f"What you said: {answer['summary']}",
+                "What was missing:",
+            ]
+        )
+        lines.extend(f"- {point}" for point in answer["missing"])
+        if not answer["missing"]:
+            lines.append("- Nothing important was missing.")
+    lines.extend(["", "Skills missing from your resume"])
+    lines.extend(f"- {skill}" for skill in result["missing_skills"])
+    lines.extend(["", "Project idea", result["project_idea"]])
+    return "\n".join(lines)
+
+
 def show_scorecard_screen():
     # Display the saved scorecard and offer a fresh interview.
     st.title("Your interview scorecard")
@@ -608,6 +637,16 @@ def show_scorecard_screen():
         st.metric("Interview score", f"{result['interview_score']} / 100")
     with right:
         st.metric("Resume fit for this role", f"{result['resume_fit_percent']}%")
+    st.download_button(
+        "Download scorecard",
+        data=build_scorecard_report(
+            st.session_state.name,
+            st.session_state.role,
+            result,
+        ),
+        file_name="interview-scorecard.txt",
+        mime="text/plain",
+    )
     st.subheader("How you did, question by question")
     for index, answer in enumerate(result["answers"]):
         title = f"Q{index + 1}: {answer['question']}  ·  {answer['score']}/10"
